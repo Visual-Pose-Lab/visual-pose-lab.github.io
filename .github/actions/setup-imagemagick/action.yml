@@ -1,0 +1,15 @@
+name: Set up ImageMagick
+description: Ensure Jekyll can generate responsive WebP images
+runs:
+  using: composite
+  steps:
+    - name: Install ImageMagick and verify WebP support
+      shell: bash
+      run: |
+        if ! command -v convert >/dev/null; then
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
+        fi
+        # jekyll-imagemagick calls convert and can log failures without failing the build.
+        convert -version
+        convert -size 1x1 xc:white webp:- > /dev/null

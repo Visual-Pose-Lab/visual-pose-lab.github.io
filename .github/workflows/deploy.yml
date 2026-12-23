@@ -84,6 +84,7 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - uses: ./.github/actions/setup-imagemagick
       - name: Install and Build 🔧
         run: |
           pip3 install --upgrade nbconvert
